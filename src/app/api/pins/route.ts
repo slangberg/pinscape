@@ -13,6 +13,12 @@ function outlineColorInput(data: Record<string, unknown>): string | null | undef
   if (v === null) return null;
   return typeof v === "string" && HEX_COLOR.test(v) ? v : "invalid";
 }
+/** Pin colour: undefined = not provided, else a hex colour; "invalid" = reject. */
+function colorInput(data: Record<string, unknown>): string | undefined | "invalid" {
+  if (!("color" in data)) return undefined;
+  const v = data.color;
+  return typeof v === "string" && HEX_COLOR.test(v) ? v : "invalid";
+}
 const optionalBoolean = (v: unknown) => (typeof v === "boolean" ? v : undefined);
 const optionalNumber = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : undefined);
 
@@ -35,6 +41,11 @@ export async function POST(req: Request) {
     const outlineColor = outlineColorInput(body);
     if (outlineColor === "invalid") {
       return NextResponse.json({ error: "Invalid outline colour" }, { status: 400 });
+    }
+
+    const color = colorInput(body);
+    if (color === "invalid") {
+      return NextResponse.json({ error: "Invalid colour" }, { status: 400 });
     }
 
     const iconUrl = body.iconUrl ?? null;
@@ -62,7 +73,7 @@ export async function POST(req: Request) {
         outlineColor: outlineColor ?? null,
         invisible: optionalBoolean(body.invisible) ?? false,
         category: optionalString(body.category) ?? "",
-        color: optionalString(body.color) || "#ef4444",
+        color: color ?? "#ef4444",
         order: count,
       },
     });
@@ -87,6 +98,11 @@ export async function PUT(req: Request) {
     const outlineColor = outlineColorInput(data);
     if (outlineColor === "invalid") {
       return NextResponse.json({ error: "Invalid outline colour" }, { status: 400 });
+    }
+
+    const color = colorInput(data);
+    if (color === "invalid") {
+      return NextResponse.json({ error: "Invalid colour" }, { status: 400 });
     }
 
     // A pin has either an uploaded icon or a gallery icon, never both: setting
@@ -114,7 +130,7 @@ export async function PUT(req: Request) {
         title: optionalString(data.title),
         content: optionalString(data.content),
         category: optionalString(data.category),
-        color: optionalString(data.color),
+        color,
         invisible: optionalBoolean(data.invisible),
         ...(outlineColor !== undefined && { outlineColor }),
         ...(iconUrl !== undefined && { iconUrl }),
