@@ -35,6 +35,8 @@ const map: MapData = {
 };
 
 beforeEach(() => {
+  // jsdom has no ResizeObserver, which Radix needs once a button tooltip opens
+  vi.stubGlobal("ResizeObserver", class { observe() {} unobserve() {} disconnect() {} });
   // The two SVG methods ViewerCanvas uses to place tooltips (identity transform)
   Object.assign(SVGElement.prototype, {
     getScreenCTM: () => ({}),

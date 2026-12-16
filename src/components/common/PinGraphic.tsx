@@ -1,7 +1,7 @@
 import { PinData } from "@/types";
 
 /** Inverse of the map zoom (--zoom-k is set by useD3Zoom), keeping pins a steady on-screen size */
-export const PIN_SCALE = { transform: "scale(min(var(--pin-max, 2), calc(var(--pin-size, 2) / var(--zoom-k, 1))))" } as const;
+export const PIN_SCALE = { transform: "scale(min(max(var(--pin-max, 2), var(--pin-size, 2)), calc(var(--pin-size, 2) / var(--zoom-k, 1))))" } as const;
 
 /** Per-map pin size settings as CSS variables, set on the canvas container */
 export const pinSizeVars = (m: { pinSize: number; pinMaxSize: number }) =>
