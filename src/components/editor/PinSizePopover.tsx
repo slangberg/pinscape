@@ -45,7 +45,7 @@ export function PinSizePopover({ pinSize, pinMaxSize, onChange, onCommit }: PinS
               <Slider
                 id={`slider-${key}`}
                 min={min}
-                max={6}
+                max={20}
                 step={0.1}
                 value={[values[key]]}
                 onValueChange={([v]) => onChange({ [key]: v })}

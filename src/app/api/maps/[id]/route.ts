@@ -35,8 +35,8 @@ export async function PUT(req: Request, { params }: Params) {
     ["pinMaxSize", pinMaxSize, 1],
   ] as const) {
     if (value === undefined) continue;
-    if (typeof value !== "number" || !(value >= min && value <= 6)) {
-      return NextResponse.json({ error: `${key} must be between ${min} and 6` }, { status: 400 });
+    if (typeof value !== "number" || !(value >= min && value <= 20)) {
+      return NextResponse.json({ error: `${key} must be between ${min} and 20` }, { status: 400 });
     }
     data[key] = value;
   }

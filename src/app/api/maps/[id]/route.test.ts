@@ -71,7 +71,7 @@ describe("PUT", () => {
   it.each([
     ["a blank title", { title: " " }],
     ["a pin size below the minimum", { pinSize: 0.4 }],
-    ["a max size above the limit", { pinMaxSize: 7 }],
+    ["a max size above the limit", { pinMaxSize: 21 }],
     ["a text size", { pinSize: "2" }],
     ["an empty update", {}],
   ])("rejects %s", async (_name, body) => {
