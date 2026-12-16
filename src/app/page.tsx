@@ -45,20 +45,27 @@ export default async function HomePage() {
 
 function Landing() {
   return (
-    <Empty className="py-24">
-      <EmptyHeader>
-        <Image src="/logo-v2.png" alt="Pinscape" width={112} height={112} className="size-28 rounded-3xl shadow-lg" priority />
-        <EmptyTitle className="text-2xl font-semibold">Interactive maps, embedded anywhere</EmptyTitle>
-        <EmptyDescription>
-          Upload an image, place annotated pins, and drop the result into any website with one line of embed code.
-        </EmptyDescription>
-      </EmptyHeader>
-      <EmptyContent>
-        <Button size="lg" asChild>
-          <Link href="/sign-in">Get started</Link>
-        </Button>
-      </EmptyContent>
-    </Empty>
+    <>
+      <section className="mx-auto flex max-w-4xl flex-col items-center gap-4 pb-6 text-center md:flex-row md:gap-10 md:text-left">
+        <Image src="/logo-v2.png" alt="Pinscape" width={160} height={160} className="size-28 shrink-0 md:size-40" priority />
+        <div className="flex flex-col items-center gap-4 md:items-start">
+          <h1 className="text-2xl font-semibold tracking-tight text-balance md:text-3xl">Interactive maps, embedded anywhere</h1>
+          <p className="max-w-lg text-sm text-balance text-muted-foreground md:text-base">
+            Upload an image, place annotated pins, and drop the result into any website with one line of embed code.
+          </p>
+          <Button size="lg" asChild>
+            <Link href="/sign-in">Get started</Link>
+          </Button>
+        </div>
+      </section>
+      <iframe
+        src="https://www.pinscape.io/embed/f5b6a6ad-093b-4882-acb1-1c1768ad58d4"
+        title="Example interactive map made with Pinscape"
+        className="relative left-1/2 block aspect-[6998/4724] w-[calc(100vw-2rem)] max-w-[1600px] -translate-x-1/2 border bg-muted shadow-lg"
+        loading="lazy"
+        allowFullScreen
+      />
+    </>
   );
 }
 
